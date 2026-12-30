@@ -1,24 +1,56 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
-export const DATA_DIR = path.join(process.cwd(), 'data');
-export const UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
-fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+export const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), 'serac-data')
+  : path.join(process.cwd(), 'data');
+
+export const UPLOADS_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), 'serac-uploads')
+  : path.join(process.cwd(), 'public', 'uploads');
+
+function safeMkdir(dir) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    return true;
+  } catch (err) {
+    console.warn(`[db] Could not create directory ${dir}:`, err.message);
+    return false;
+  }
+}
+
+safeMkdir(DATA_DIR);
+safeMkdir(UPLOADS_DIR);
 
 export const dbPath = path.join(DATA_DIR, 'serac.db');
 
-// Reuse a single connection across Next.js hot reloads
+// Reuse a single connection across hot reloads / warm serverless invocations
 const globalForDb = globalThis;
-export const db = globalForDb.__seracSqliteDb || new DatabaseSync(dbPath);
+
+function createDb() {
+  try {
+    return new DatabaseSync(dbPath);
+  } catch (err) {
+    console.warn('[db] Falling back to in-memory SQLite:', err.message);
+    return new DatabaseSync(':memory:');
+  }
+}
+
+export const db = globalForDb.__seracSqliteDb || createDb();
 globalForDb.__seracSqliteDb = db;
 
 if (!globalForDb.__seracSqliteInit) {
   globalForDb.__seracSqliteInit = true;
-  db.exec('PRAGMA journal_mode = WAL;');
+  try {
+    db.exec('PRAGMA journal_mode = WAL;');
+  } catch {
+    // WAL may not apply to :memory:
+  }
   db.exec('PRAGMA foreign_keys = ON;');
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
@@ -237,3 +269,5 @@ export function serializeManufacturing(row) {
     visible: Boolean(row.visible),
   };
 }
+
+export { IS_SERVERLESS };

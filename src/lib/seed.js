@@ -2,17 +2,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
-import { db, UPLOADS_DIR, setSetting } from './db.js';
+import { db, IS_SERVERLESS, UPLOADS_DIR, setSetting } from './db.js';
 
 const ASSETS_DIR = path.join(process.cwd(), 'src', 'assets');
 
 function copyAsset(relPath, targetName) {
-  const src = path.join(ASSETS_DIR, relPath);
-  const dst = path.join(UPLOADS_DIR, targetName);
-  if (fs.existsSync(src) && !fs.existsSync(dst)) {
-    fs.copyFileSync(src, dst);
+  // On read-only serverless hosts (Vercel), leave empty so the frontend uses
+  // its bundled static image imports directly without broken /uploads/ URLs.
+  if (IS_SERVERLESS) return '';
+  try {
+    const src = path.join(ASSETS_DIR, relPath);
+    const dst = path.join(UPLOADS_DIR, targetName);
+    if (fs.existsSync(src) && !fs.existsSync(dst)) {
+      fs.copyFileSync(src, dst);
+    }
+    return fs.existsSync(dst) ? `/uploads/${targetName}` : '';
+  } catch {
+    return '';
   }
-  return fs.existsSync(dst) ? `/uploads/${targetName}` : '';
 }
 
 export function seedDatabase() {

@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { SiteShell } from '@/components/SiteShell';
 import {
   db,
@@ -12,7 +13,15 @@ import { seedDatabase } from '@/lib/seed';
 
 export const dynamic = 'force-dynamic';
 
-export default function CatchAllPage() {
+const STATIC_EXT_RE = /\.(ico|png|jpe?g|webp|svg|gif|css|js|map|txt|xml)$/i;
+
+export default async function CatchAllPage({ params }) {
+  const resolved = await params;
+  const slug = Array.isArray(resolved?.slug) ? resolved.slug : [];
+  if (slug.length > 0 && STATIC_EXT_RE.test(slug[slug.length - 1])) {
+    notFound();
+  }
+
   let initialSite = null;
   try {
     seedDatabase();

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { NextResponse } from 'next/server';
 import sharp from 'sharp';
 import { verifyAdmin } from '@/lib/auth';
-import { UPLOADS_DIR } from '@/lib/db';
+import { IS_SERVERLESS, UPLOADS_DIR } from '@/lib/db';
 
 const ALLOWED_MIME = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -42,7 +42,8 @@ export async function POST(request) {
       await pipeline.webp({ quality: 84 }).toFile(outputPath);
     }
 
-    return NextResponse.json({ url: `/uploads/${filename}`, filename }, { status: 201 });
+    const url = IS_SERVERLESS ? `/api/uploads/${filename}` : `/uploads/${filename}`;
+    return NextResponse.json({ url, filename }, { status: 201 });
   } catch (err) {
     console.error('Upload error:', err);
     return NextResponse.json({ error: 'Failed to process uploaded image.' }, { status: 500 });

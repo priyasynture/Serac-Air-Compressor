@@ -236,49 +236,74 @@ export function SiteShell({ initialSite = null }) {
     Array.isArray(apiSite?.machines) && apiSite.machines.length > 0
       ? {
           ...machineSections.machineCatalog,
-          items: apiSite.machines.map((m) => ({
-            ...m,
-            image: { src: m.image, alt: m.imageAlt || m.title, width: 480, height: 360 },
-          })),
+          items: apiSite.machines.map((m) => {
+            const fallback = machineSections.machineCatalog.items.find((f) => f.id === m.id);
+            return {
+              ...m,
+              image: {
+                src: m.image || fallback?.image?.src || '',
+                alt: m.imageAlt || fallback?.image?.alt || m.title,
+                width: fallback?.image?.width || 480,
+                height: fallback?.image?.height || 360,
+              },
+            };
+          }),
         }
       : machineSections.machineCatalog;
   const mergedSpares =
     Array.isArray(apiSite?.spareParts) && apiSite.spareParts.length > 0
       ? {
           ...siteConfig.screwCompressorSpares,
-          items: apiSite.spareParts.map((sp) => ({
-            id: sp.id,
-            name: sp.name,
-            role: sp.category || '',
-            benefit: sp.description || '',
-            serviceHint: [sp.brand, sp.partNumber].filter(Boolean).join(' · '),
-            image: sp.image,
-            width: 240,
-            height: 240,
-          })),
+          items: apiSite.spareParts.map((sp) => {
+            const fallback = siteConfig.screwCompressorSpares.items.find((f) => f.id === sp.id);
+            return {
+              id: sp.id,
+              name: sp.name,
+              role: sp.category || '',
+              benefit: sp.description || '',
+              serviceHint: [sp.brand, sp.partNumber].filter(Boolean).join(' · '),
+              image: sp.image || fallback?.image || '',
+              width: fallback?.width || 240,
+              height: fallback?.height || 240,
+            };
+          }),
         }
       : siteConfig.screwCompressorSpares;
   const mergedOils =
     Array.isArray(apiSite?.oils) && apiSite.oils.length > 0
       ? {
           ...siteConfig.compressorOils,
-          items: apiSite.oils.map((oil) => ({
-            id: oil.id,
-            tabLabel: oil.tabLabel || oil.name,
-            title: oil.name,
-            subtitle: oil.subtitle || '',
-            volume: oil.packSize || '',
-            partNo: oil.partNo || '',
-            mrp: oil.mrp || '',
-            workingLife: oil.workingLife || '',
-            warning: oil.warning || '',
-            photo: { src: oil.image, alt: oil.name, width: 251, height: 248 },
-            labelImage: oil.labelImage
-              ? { src: oil.labelImage, alt: `${oil.name} specification label`, width: 251, height: 248 }
-              : null,
-            features: Array.isArray(oil.features) ? oil.features : [],
-            enquiryProduct: oil.enquiryProduct || oil.name,
-          })),
+          items: apiSite.oils.map((oil) => {
+            const fallback = siteConfig.compressorOils.items.find((f) => f.id === oil.id);
+            return {
+              id: oil.id,
+              tabLabel: oil.tabLabel || oil.name,
+              title: oil.name,
+              subtitle: oil.subtitle || '',
+              volume: oil.packSize || '',
+              partNo: oil.partNo || '',
+              mrp: oil.mrp || '',
+              workingLife: oil.workingLife || '',
+              warning: oil.warning || '',
+              photo: {
+                src: oil.image || fallback?.photo?.src || '',
+                alt: oil.name,
+                width: 251,
+                height: 248,
+              },
+              labelImage:
+                oil.labelImage || fallback?.labelImage?.src
+                  ? {
+                      src: oil.labelImage || fallback?.labelImage?.src || '',
+                      alt: `${oil.name} specification label`,
+                      width: 251,
+                      height: 248,
+                    }
+                  : null,
+              features: Array.isArray(oil.features) ? oil.features : [],
+              enquiryProduct: oil.enquiryProduct || oil.name,
+            };
+          }),
         }
       : siteConfig.compressorOils;
   const mergedBrands =
@@ -289,15 +314,18 @@ export function SiteShell({ initialSite = null }) {
     Array.isArray(apiSite?.manufacturing) && apiSite.manufacturing.length > 0
       ? {
           ...siteConfig.manufacturingGallery,
-          items: apiSite.manufacturing.map((mf) => ({
-            id: mf.id,
-            caption: mf.caption,
-            tag: mf.tag,
-            image: mf.image,
-            alt: mf.alt || mf.caption,
-            width: 195,
-            height: 192,
-          })),
+          items: apiSite.manufacturing.map((mf) => {
+            const fallback = siteConfig.manufacturingGallery.items.find((f) => f.id === mf.id);
+            return {
+              id: mf.id,
+              caption: mf.caption,
+              tag: mf.tag,
+              image: mf.image || fallback?.image || '',
+              alt: mf.alt || mf.caption,
+              width: 195,
+              height: 192,
+            };
+          }),
         }
       : siteConfig.manufacturingGallery;
 
