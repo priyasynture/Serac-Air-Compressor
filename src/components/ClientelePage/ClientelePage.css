@@ -1,0 +1,264 @@
+.clientele-page {
+  background-color: var(--color-bg-surface);
+}
+
+.clientele-page__showcase {
+  background-color: var(--color-bg-page-light);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-8);
+}
+
+.clientele-page__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.clientele-page__header {
+  margin-bottom: 0;
+}
+
+.clientele-page__filters {
+  margin-top: var(--space-1);
+}
+
+/* Real Client Logo Grid (auto-rendered once clientLogos has entries in siteConfig.js) */
+.clientele-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.clientele-logo-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+}
+
+.clientele-logo-card__frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-bg-image-stage);
+  padding: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clientele-logo-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 550ms ease-out;
+}
+
+.clientele-logo-card:hover .clientele-logo-card__img {
+  transform: scale(1.05);
+}
+
+.clientele-logo-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-05);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+.clientele-logo-card__name {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--font-weight-highlight);
+  color: var(--color-text-dark);
+  line-height: 1.3;
+}
+
+.clientele-logo-card__sub {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.clientele-logo-card__system {
+  margin: var(--space-05) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--color-primary);
+}
+
+/* Industry Sector Deployment Cards */
+.clientele-sector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.clientele-sector-grid--spaced {
+  margin-top: var(--space-6);
+}
+
+.clientele-sector-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: var(--space-1-5);
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+}
+
+.clientele-sector-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.clientele-sector-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.clientele-sector-card__group {
+  display: block;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.clientele-sector-card__title {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: var(--font-weight-highlight);
+  color: var(--color-text-dark);
+  line-height: 1.3;
+}
+
+.clientele-sector-card__system {
+  margin: 0;
+  font-size: var(--fs-dropdown);
+  font-weight: var(--font-weight-highlight);
+  color: var(--color-primary);
+  line-height: 1.45;
+}
+
+.clientele-sector-card__desc {
+  margin: 0;
+  font-size: var(--fs-dropdown);
+  color: var(--color-text-body);
+  line-height: 1.6;
+}
+
+.clientele-sector-card__actions {
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
+/* Commitments Band */
+.clientele-page__commitments {
+  background-color: var(--color-bg-surface);
+  padding-block: var(--space-8);
+}
+
+.clientele-commitments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.clientele-commitment-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  gap: var(--space-1-5);
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-page-light);
+}
+
+.clientele-commitment-card__tag {
+  display: inline-block;
+  padding: var(--space-05) var(--space-1);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-primary-tint);
+  color: var(--color-secondary);
+  font-size: var(--fs-xs);
+}
+
+.clientele-commitment-card__title {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: var(--font-weight-highlight);
+  color: var(--color-text-dark);
+  line-height: 1.35;
+}
+
+.clientele-commitment-card__desc {
+  margin: 0;
+  font-size: var(--fs-dropdown);
+  color: var(--color-text-body);
+  line-height: 1.6;
+}
+
+.clientele-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 1120px) {
+  .clientele-logo-grid,
+  .clientele-commitments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clientele-sector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .clientele-page__showcase,
+  .clientele-page__commitments {
+    padding-block: var(--space-6);
+  }
+}
+
+@media (max-width: 540px) {
+  .clientele-logo-grid,
+  .clientele-sector-grid,
+  .clientele-commitments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clientele-page__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clientele-logo-card:hover .clientele-logo-card__img {
+    transform: none;
+  }
+}

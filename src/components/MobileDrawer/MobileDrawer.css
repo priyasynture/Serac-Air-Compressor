@@ -1,0 +1,202 @@
+.mobile-drawer-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer-backdrop);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobile-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--scrim-drawer);
+  animation: fadeInBackdrop var(--transition-fast) forwards;
+}
+
+.mobile-drawer {
+  position: relative;
+  z-index: var(--z-drawer);
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 88vw);
+  height: 100%;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--shadow-drawer);
+  overflow-y: auto;
+  animation: slideInDrawer var(--transition-base) forwards;
+}
+
+.mobile-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-drawer__title {
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+}
+
+.mobile-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-page-light);
+  color: var(--color-text-dark);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.mobile-drawer__close:hover {
+  background-color: var(--color-cta);
+  color: var(--color-navy);
+}
+
+.mobile-drawer__nav {
+  flex: 1 1 auto;
+  padding: var(--space-2) var(--space-3);
+}
+
+.mobile-drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.drawer-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.drawer-item:last-child {
+  border-bottom: 0;
+}
+
+.drawer-item--nested {
+  border-bottom: 0;
+}
+
+.drawer-item__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.drawer-item__link {
+  flex: 1 1 auto;
+  padding: var(--space-3) 0;
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-dark);
+  transition: color var(--transition-fast);
+}
+
+.drawer-item__link--active {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.drawer-item__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.drawer-item__toggle:hover {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.drawer-item__chevron {
+  transition: transform var(--transition-fast);
+}
+
+.drawer-item__toggle--open .drawer-item__chevron {
+  transform: rotate(180deg);
+}
+
+.drawer-sublist {
+  padding: 0 0 var(--space-3) var(--space-4);
+  border-left: 2px solid var(--color-primary);
+  margin-bottom: var(--space-2);
+}
+
+.drawer-item--nested .drawer-item__link {
+  padding: var(--space-2) 0;
+  font-size: var(--fs-dropdown);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-body);
+}
+
+.drawer-item--nested .drawer-item__link--active {
+  color: var(--color-primary);
+}
+
+.mobile-drawer__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-page-light);
+}
+
+.mobile-drawer__cta {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.mobile-drawer__brochure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-bg-surface);
+  font-size: var(--fs-dropdown);
+  font-weight: var(--font-weight-semibold);
+  transition: background-color var(--transition-fast);
+}
+
+.mobile-drawer__brochure:hover {
+  background-color: var(--color-primary-hover);
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDrawer {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

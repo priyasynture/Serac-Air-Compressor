@@ -1,0 +1,184 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target-min);
+  padding: var(--space-1-5) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-sans);
+  font-size: var(--fs-nav);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 220ms ease-out,
+    background-color 220ms ease-out,
+    color 220ms ease-out,
+    box-shadow 220ms ease-out,
+    opacity 200ms ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-primary-bright);
+}
+
+.btn:hover:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(0);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--sm {
+  min-height: var(--touch-target-min);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--fs-dropdown);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn__start-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn__icon {
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover:not(:disabled):not([aria-disabled='true']) .btn__icon {
+  transform: translateX(4px);
+}
+
+.btn__spinner {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: btnSpin 700ms linear infinite;
+}
+
+/* Primary Action: Exact SERAC Logo Impeller Gold (#C28D09) with crisp White text */
+.btn--primary {
+  background-color: var(--color-btn-primary);
+  color: var(--color-bg-surface);
+  box-shadow: var(--shadow-control);
+}
+
+.btn--primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--color-btn-primary-hover);
+  color: var(--color-bg-surface);
+}
+
+/* Secondary Action: Faint SERAC Logo Charcoal (rgba(18, 20, 15, 0.58)) with crisp White text */
+.btn--secondary {
+  background-color: var(--color-btn-secondary);
+  color: var(--color-bg-surface);
+  box-shadow: var(--shadow-control);
+}
+
+.btn--secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--color-btn-secondary-hover);
+  color: var(--color-bg-surface);
+}
+
+/* Soft Action: Muted neutral slate control with White text */
+.btn--soft {
+  background-color: var(--color-text-muted);
+  color: var(--color-bg-surface);
+}
+
+.btn--soft:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--color-btn-primary);
+  color: var(--color-bg-surface);
+  box-shadow: var(--shadow-control);
+}
+
+/* Dark-Surface Primary Action: Accessible Deep Logo Gold with crisp White text */
+.btn--light {
+  background-color: var(--color-btn-primary);
+  color: var(--color-bg-surface);
+  box-shadow: var(--shadow-control);
+}
+
+.btn--light:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--color-btn-primary-hover);
+  color: var(--color-bg-surface);
+}
+
+/* Dark-Surface Secondary Action */
+.btn--outline-light {
+  background-color: var(--surface-on-dark-hover);
+  color: var(--color-bg-surface);
+}
+
+.btn--outline-light:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--surface-on-dark-strong);
+  color: var(--color-bg-surface);
+}
+
+/* Navbar Enquire Now CTA: Deep Logo Gold with White text */
+.btn--cta {
+  min-height: var(--touch-target-min);
+  background-color: var(--color-btn-primary);
+  color: var(--color-bg-surface);
+  padding: var(--space-05) var(--space-05) var(--space-05) var(--space-2);
+  box-shadow: var(--shadow-control);
+}
+
+.btn--cta:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--color-btn-primary-hover);
+  color: var(--color-bg-surface);
+}
+
+.btn--cta .btn__icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-btn-primary-hover);
+  color: var(--color-bg-surface);
+  transition: background-color var(--transition-fast);
+}
+
+.btn--cta:hover:not(:disabled):not([aria-disabled='true']) .btn__icon-box {
+  background-color: var(--color-navy);
+}
+
+@keyframes btnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:active,
+  .btn__spinner {
+    transform: none;
+    animation: none;
+  }
+}

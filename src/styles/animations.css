@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Reusable Motion & Micro-Interaction Layer (300ms–800ms ease-out)
+   Strictly GPU-composited properties (transform, opacity) + clip-path reveals.
+   ========================================================================== */
+
+/* 1. Scroll Reveal (Once, ~600ms ease-out, optional grid stagger) */
+[data-animate='fade-up'] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
+  transition-delay: var(--animate-delay, 0ms);
+}
+
+[data-animate='fade-up'][data-animate-state='visible'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Also allow eyebrow accent line inside data-animate sections to draw in */
+[data-animate-state='visible'] .section-eyebrow__line,
+.reveal--visible .section-eyebrow__line {
+  transform: scaleX(1);
+}
+
+/* 2. Heading Accent Underline (Draws in smoothly under main section headings, zero CLS) */
+.section-title,
+.why-section__title,
+.spotlight-card__title,
+[data-animate-heading] {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+[data-animate-heading]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--color-primary-bright);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms ease-out 120ms;
+}
+
+[data-animate-heading][data-animate-state='visible']::after,
+.reveal--visible [data-animate-heading]::after {
+  transform: scaleX(1);
+}
+
+.faq-section [data-animate-heading]::after {
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center center;
+}
+
+.faq-section [data-animate-heading][data-animate-state='visible']::after,
+.faq-section.reveal--visible [data-animate-heading]::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* 3. Image Effects: Clip-Path Scroll Reveal, Load Fade-In, and 1.05 Hover Zoom */
+[data-animate-img] {
+  opacity: 0;
+  clip-path: inset(0 0 8% 0 round var(--radius-sm));
+  transition:
+    clip-path 650ms ease-out,
+    opacity 550ms ease-out;
+}
+
+[data-animate-img][data-animate-state='visible'] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round var(--radius-sm));
+}
+
+img[data-img-fade='true'] {
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+img[data-img-fade='true'][data-img-loaded='true'] {
+  opacity: 1;
+}
+
+.about-section__frame img,
+.why-section__frame img,
+.machine-card__frame img,
+.accessory-card__frame img,
+.spare-card__frame img,
+.spotlight-card__frame img,
+.blogs-card__frame img,
+.insight-feature__frame img,
+.gallery-card__frame img,
+.gallery-video-card__frame img,
+.video-card__media img,
+.product-showcase__frame img,
+.clientele-logo-card__frame img {
+  transition:
+    transform 550ms ease-out,
+    opacity 400ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-section__frame:hover img,
+  .why-section__frame:hover img,
+  .machine-card:hover .machine-card__img,
+  .accessory-card:hover .accessory-card__img,
+  .spare-card:hover .spare-card__img,
+  .spotlight-card:hover .spotlight-card__img,
+  .blogs-card:hover .blogs-card__img,
+  .insight-feature:hover .insight-feature__img,
+  .gallery-card:hover .gallery-card__img,
+  .gallery-video-card__trigger:hover .gallery-video-card__img,
+  .video-card__trigger:hover .video-card__img,
+  .product-showcase__frame:hover img,
+  .clientele-logo-card:hover .clientele-logo-card__img {
+    transform: scale(1.05);
+  }
+}
+
+/* 4. Hover Interactions: Subtle Card Lift + Soft Hover Shadow (Desktop Fine Pointer) */
+[data-animate-card],
+.reveal--visible [data-animate-card] {
+  transition:
+    opacity 600ms ease-out,
+    transform 320ms ease-out,
+    box-shadow 320ms ease-out,
+    background-color 320ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-animate-card]:hover,
+  .reveal--visible [data-animate-card]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(18, 20, 15, 0.06);
+  }
+
+  .btn {
+    transition:
+      transform 320ms ease-out,
+      background-color 300ms ease-out,
+      color 300ms ease-out,
+      box-shadow 320ms ease-out,
+      opacity 300ms ease-out;
+  }
+
+  .btn:hover:not(:disabled):not([aria-disabled='true']) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(18, 20, 15, 0.1);
+  }
+
+  .btn__icon {
+    transition: transform 300ms ease-out;
+  }
+}
+
+/* 5. Desktop Non-Touch Parallax Layer */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  [data-parallax] {
+    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.05);
+    will-change: transform;
+  }
+
+  .about-section__frame:hover [data-parallax],
+  .why-section__frame:hover [data-parallax] {
+    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.09);
+  }
+}
+
+@media (max-width: 1024px), (hover: none), (pointer: coarse) {
+  [data-parallax] {
+    --parallax-y: 0px;
+    transform: none !important;
+  }
+
+  [data-animate-card]:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* 6. Respect Reduced Motion Everywhere */
+@media (prefers-reduced-motion: reduce) {
+  [data-animate='fade-up'],
+  [data-animate-img],
+  img[data-img-fade='true'],
+  [data-animate-card] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  [data-animate-heading]::after,
+  .section-eyebrow__line {
+    transition: none !important;
+  }
+
+  [data-animate-heading]::after {
+    transform: scaleX(1) !important;
+  }
+
+  .faq-section [data-animate-heading]::after {
+    transform: translateX(-50%) scaleX(1) !important;
+  }
+
+  [data-animate-card]:hover,
+  .about-section__frame:hover img,
+  .why-section__frame:hover img,
+  .machine-card__frame:hover img,
+  .accessory-card__frame:hover img,
+  .spare-card__frame:hover img,
+  .spotlight-card__frame:hover img,
+  .blogs-card__frame:hover img,
+  .gallery-card__frame:hover img,
+  .product-showcase__frame:hover img,
+  .clientele-logo-card__frame:hover img {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}

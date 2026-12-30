@@ -1,0 +1,290 @@
+.spares-section {
+  background-color: var(--color-bg-page-light);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-8);
+}
+
+/* Interactive Spare Part Detail Bar */
+.spare-inspector {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  background-color: var(--color-bg-surface);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.spare-inspector__media {
+  width: 140px;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-image-stage);
+  border: 0;
+  overflow: hidden;
+}
+
+.spare-inspector__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.spare-inspector__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spare-inspector__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.spare-inspector__badge {
+  padding: 2px 10px;
+  border-radius: 4px;
+  background-color: var(--color-secondary-tint);
+  color: var(--color-secondary);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.spare-inspector__role {
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+.spare-inspector__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-navy);
+  line-height: 1.25;
+}
+
+.spare-inspector__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-body);
+  line-height: 1.55;
+}
+
+.spare-inspector__hint {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy);
+}
+
+.spare-inspector__shield {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.spare-inspector__action {
+  display: flex;
+  align-items: center;
+}
+
+/* Grid Cards */
+.spares-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.spare-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg-surface);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--transition-reveal),
+    transform var(--transition-reveal),
+    box-shadow 220ms ease-out;
+}
+
+.reveal--visible .spare-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal--visible .spare-card:nth-child(1) { transition-delay: 0ms; }
+.reveal--visible .spare-card:nth-child(2) { transition-delay: 100ms; }
+.reveal--visible .spare-card:nth-child(3) { transition-delay: 200ms; }
+.reveal--visible .spare-card:nth-child(4) { transition-delay: 300ms; }
+.reveal--visible .spare-card:nth-child(5) { transition-delay: 400ms; }
+.reveal--visible .spare-card:nth-child(6) { transition-delay: 100ms; }
+.reveal--visible .spare-card:nth-child(7) { transition-delay: 200ms; }
+.reveal--visible .spare-card:nth-child(8) { transition-delay: 300ms; }
+.reveal--visible .spare-card:nth-child(9) { transition-delay: 400ms; }
+
+.reveal--visible .spare-card:hover {
+  transition-delay: 0ms;
+}
+
+.spare-card--selected {
+  background-color: var(--color-primary-tint);
+  box-shadow: none;
+}
+
+.spare-card__trigger {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: center;
+  cursor: pointer;
+}
+
+.spare-card__frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--color-bg-image-stage);
+  border-bottom: 0;
+  overflow: hidden;
+  padding: var(--space-1);
+}
+
+.spare-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.spare-card__meta {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+}
+
+.spare-card__name {
+  position: relative;
+  margin: 0;
+  padding-bottom: 6px;
+  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy);
+  text-align: center;
+  line-height: 1.35;
+  transition: color 200ms ease;
+}
+
+.spare-card__name::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 36px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spare-card:hover .spare-card__name,
+.spare-card--selected .spare-card__name {
+  color: var(--color-primary);
+}
+
+.spare-card:hover .spare-card__name::after,
+.spare-card--selected .spare-card__name::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.spare-card__role {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.3;
+}
+
+@media (max-width: 1024px) {
+  .spares-section {
+    padding-block: var(--space-6);
+  }
+
+  .spare-inspector {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+
+  .spare-inspector__action {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .spares-section {
+    padding-block: var(--space-6);
+  }
+
+  .spares-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 600px) {
+  .spare-inspector {
+    grid-template-columns: 1fr;
+  }
+
+  .spare-inspector__media {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .spare-inspector__action .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .spares-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spare-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .spare-card__img,
+  .spare-card__name,
+  .spare-card__name::after {
+    transition: none;
+  }
+
+  .spare-card:hover {
+    transform: none;
+  }
+}

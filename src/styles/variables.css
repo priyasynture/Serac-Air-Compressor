@@ -1,0 +1,133 @@
+:root {
+  /* Exact SERAC Logo Palette (sampled from logo.png):
+     Bright Turbine Gold (#EAB600 / #D8A000), Inner Impeller Gold (#C28D09 / #B88010),
+     Logo Charcoal (#12140F / #1E201B), Logo Neutral Grey (#6E7068 / #F4F3F2 / #FFFFFF) */
+  --color-navy: #12140F;
+  --color-btn-primary: #C28D09;
+  --color-btn-primary-hover: #B88010;
+  --color-btn-secondary: rgba(18, 20, 15, 0.58);
+  --color-btn-secondary-hover: rgba(18, 20, 15, 0.74);
+
+  --color-primary: #C28D09;
+  --color-primary-hover: #B88010;
+  --color-primary-bright: #EAB600;
+  --color-primary-bright-hover: #D8A000;
+  --color-primary-on-dark: #EAB600;
+  --color-primary-tint: rgba(234, 182, 0, 0.14);
+  --color-accent-surface: #FBF4DC;
+  --color-accent-surface-strong: #F5E3AC;
+  --color-accent-divider: rgba(194, 141, 9, 0.24);
+  --color-secondary: #B88010;
+  --color-secondary-tint: rgba(194, 141, 9, 0.12);
+
+  --color-text-dark: #12140F;
+  --color-text-body: #4A4C46;
+  --color-text-muted: #5E6059;
+  --color-text-on-dark: #F9F9F6;
+  --color-text-on-dark-muted: #B8B9B4;
+  --color-shadow-tint: rgba(18, 20, 15, 0.32);
+
+  --color-cta: #F4F3F2;
+  --color-cta-hover: #EAE8E3;
+  --color-bg-page: #12140F;
+  --color-bg-page-light: #F2F1EB;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-image-stage: #FFFFFF;
+  --color-dark-media: #12140F;
+  --color-border: #E5E3DE;
+  --color-border-strong: #CECCC6;
+  --color-border-on-dark: rgba(255, 255, 255, 0.14);
+
+  /* Utility Status & WhatsApp Brand */
+  --color-success: #1A8F4A;
+  --color-success-hover: #14773D;
+  --color-danger: #B42318;
+
+  /* Translucent Surfaces & Scrims (Logo Black #12140F + Logo Gold #EAB600) */
+  --scrim-dark: rgba(18, 20, 15, 0.8);
+  --scrim-backdrop: rgba(18, 20, 15, 0.56);
+  --scrim-drawer: rgba(18, 20, 15, 0.42);
+  --scrim-light-edge: rgba(255, 255, 255, 0.9);
+  --surface-on-dark-subtle: rgba(255, 255, 255, 0.07);
+  --surface-on-dark-hover: rgba(255, 255, 255, 0.14);
+  --surface-on-dark-strong: rgba(255, 255, 255, 0.24);
+  --surface-on-light-subtle: rgba(18, 20, 15, 0.08);
+  --surface-accent-tint: rgba(234, 182, 0, 0.16);
+
+  /* Typography — regular (400) across general UI, bold reserved strictly for highlights */
+  --font-family-sans: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 400;
+  --font-weight-bold: 400;
+  --font-weight-highlight: 700;
+
+  /* Fluid & Standardized Type Scale */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-dropdown: 0.875rem;
+  --fs-nav: 0.9375rem;
+  --fs-body: 1rem;
+  --fs-card-title: 1.0625rem;
+  --fs-lg: 1.125rem;
+  --fs-subhead: 1.25rem;
+  --fs-eyebrow: clamp(0.75rem, 0.72rem + 0.18vw, 0.875rem);
+  --fs-hero-title: clamp(2rem, 1.35rem + 2.4vw, 3.125rem);
+  --fs-hero-subtext: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-section-title: clamp(1.625rem, 1.25rem + 1.4vw, 2.25rem);
+  --fs-tagline: clamp(0.8125rem, 0.78rem + 0.35vw, 1.0625rem);
+
+  /* 4px-Aligned Spatial Scale */
+  --space-05: 4px;
+  --space-1: 8px;
+  --space-1-5: 12px;
+  --space-2: 16px;
+  --space-2-5: 20px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+
+  /* Layout & Touch Dimensions */
+  --container-max: 1280px;
+  --navbar-height: 80px;
+  --navbar-height-scrolled: 70px;
+  --touch-target-min: 44px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Pure Logo Charcoal Elevation Tiers (rgba(18, 20, 15, ...)) */
+  --shadow-navbar: none;
+  --shadow-navbar-scrolled: 0 8px 24px rgba(18, 20, 15, 0.08);
+  --shadow-control: 0 2px 8px rgba(18, 20, 15, 0.08);
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-dropdown: 0 12px 32px rgba(18, 20, 15, 0.12);
+  --shadow-drawer: -8px 0 32px rgba(18, 20, 15, 0.16);
+  --shadow-tab: 4px 4px 16px rgba(18, 20, 15, 0.18);
+  --shadow-modal: 0 24px 64px rgba(18, 20, 15, 0.35);
+
+  /* Motion */
+  --transition-fast: 300ms ease-out;
+  --transition-base: 340ms ease-out;
+  --transition-reveal: 600ms ease-out;
+
+  /* Z-index Layers */
+  --z-hero-decor: 1;
+  --z-hero-media: 2;
+  --z-hero-content: 3;
+  --z-brochure: 30;
+  --z-floating: 35;
+  --z-header: 40;
+  --z-dropdown: 50;
+  --z-drawer-backdrop: 60;
+  --z-drawer: 70;
+  --z-modal: 90;
+  --z-skip-link: 100;
+}

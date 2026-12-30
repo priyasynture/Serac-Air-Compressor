@@ -1,0 +1,302 @@
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background-color: var(--scrim-dark);
+  animation: video-modal-fade 200ms ease both;
+}
+
+.video-modal {
+  width: 100%;
+  max-width: 960px;
+  max-height: calc(100vh - var(--space-4));
+  overflow-y: auto;
+  background-color: var(--color-bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  animation: video-modal-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.video-modal__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-navy);
+  color: var(--color-bg-surface);
+}
+
+.video-modal__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.video-modal__badge {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-bg-surface);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.video-modal__duration {
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-on-dark-muted);
+}
+
+.video-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-on-dark-hover);
+  color: var(--color-bg-surface);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.video-modal__close:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg-surface);
+}
+
+.video-modal__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.video-modal__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-navy);
+}
+
+.video-modal__stage--photo {
+  background-color: var(--color-bg-image-stage);
+  padding: var(--space-3);
+}
+
+.video-modal__player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-modal__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.video-modal__reel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.video-modal__reel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: video-reel-pan 12s ease-in-out infinite alternate;
+}
+
+.video-modal__reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 20, 15, 0.92) 0%,
+    rgba(18, 20, 15, 0.42) 55%,
+    rgba(18, 20, 15, 0.25) 100%
+  );
+}
+
+.video-modal__reel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  color: var(--color-bg-surface);
+}
+
+.video-modal__reel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--color-bg-surface);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+}
+
+.video-modal__reel-caption {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-bg-surface);
+  line-height: 1.4;
+}
+
+.video-modal__details {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.video-modal__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-dark);
+  line-height: 1.3;
+}
+
+.video-modal__summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--color-text-body);
+  line-height: 1.65;
+}
+
+.video-modal__chapters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.video-modal__chapters-label {
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.video-modal__chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.video-modal__chapter-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-page-light);
+  color: var(--color-text-body);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.video-modal__chapter-btn:hover {
+  background-color: var(--color-cta);
+  color: var(--color-navy);
+}
+
+.video-modal__chapter-btn--active {
+  background-color: var(--color-btn-primary);
+  color: var(--color-bg-surface);
+}
+
+.video-modal__chapter-btn--active:hover {
+  background-color: var(--color-btn-primary-hover);
+  color: var(--color-bg-surface);
+}
+
+.video-modal__chapter-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-primary-bright);
+}
+
+.video-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@keyframes video-modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes video-modal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes video-reel-pan {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@media (max-width: 820px) {
+  .video-modal__body {
+    grid-template-columns: 1fr;
+    padding: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-modal-backdrop,
+  .video-modal,
+  .video-modal__reel-img {
+    animation: none;
+  }
+}

@@ -1,0 +1,265 @@
+.wcu-page {
+  background-color: var(--color-bg-page-light);
+}
+
+.wcu-page__header {
+  background-color: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-4) var(--space-6);
+}
+
+.wcu-page__breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-dropdown);
+}
+
+.wcu-page__back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  transition: color var(--transition-fast);
+}
+
+.wcu-page__back-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.wcu-page__crumb-sep,
+.wcu-page__crumb-current {
+  color: var(--color-text-muted);
+}
+
+.wcu-page__intro {
+  max-width: 720px;
+  margin-bottom: var(--space-4);
+}
+
+.wcu-page__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.wcu-page__eyebrow-line {
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+}
+
+.wcu-page__title {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.16;
+  color: var(--color-text-dark);
+}
+
+.wcu-page__subtitle {
+  font-size: 1rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+/* Horizontal 3-column summary bar */
+.wcu-page__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.wcu-page__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background-color: var(--color-bg-page-light);
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-fast);
+}
+
+.wcu-page__stat:hover {
+  transform: translateY(-2px);
+}
+
+.wcu-page__stat-value {
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-dark);
+  line-height: 1.25;
+}
+
+.wcu-page__stat-label {
+  font-size: var(--fs-dropdown);
+  color: var(--color-text-muted);
+}
+
+.wcu-page__body {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* Balanced 6-column architectural layout: 2 featured cards (3+3) above 3 equal cards (2+2+2) */
+.wcu-page__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.wcu-page__card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-4);
+  background-color: var(--color-bg-surface);
+  border: 0;
+  border-radius: var(--radius-md);
+  animation: wcuCardReveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform var(--transition-fast);
+}
+
+.wcu-page__card--featured {
+  grid-column: span 3;
+  padding: var(--space-4);
+}
+
+.wcu-page__card:nth-child(1) { animation-delay: 0ms; }
+.wcu-page__card:nth-child(2) { animation-delay: 35ms; }
+.wcu-page__card:nth-child(3) { animation-delay: 70ms; }
+.wcu-page__card:nth-child(4) { animation-delay: 105ms; }
+.wcu-page__card:nth-child(5) { animation-delay: 140ms; }
+
+.wcu-page__card:hover {
+  transform: translateY(-2px);
+}
+
+.wcu-page__card-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-dark);
+  line-height: 1.35;
+}
+
+.wcu-page__card--featured .wcu-page__card-title {
+  font-size: 1.1875rem;
+}
+
+.wcu-page__card-desc {
+  font-size: var(--fs-dropdown);
+  color: var(--color-text-body);
+  line-height: 1.65;
+}
+
+.wcu-page__cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--color-bg-surface);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.wcu-page__cta-title {
+  margin: 0 0 var(--space-1);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-dark);
+}
+
+.wcu-page__cta-sub {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.wcu-page__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@keyframes wcuCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .wcu-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wcu-page__card,
+  .wcu-page__card--featured {
+    grid-column: span 1;
+    padding: var(--space-6);
+  }
+
+  .wcu-page__card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .wcu-page__header,
+  .wcu-page__body {
+    padding-block: var(--space-6);
+  }
+
+  .wcu-page__stats {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .wcu-page__cta-bar {
+    padding: var(--space-6);
+  }
+}
+
+@media (max-width: 600px) {
+  .wcu-page__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wcu-page__card:last-child {
+    grid-column: span 1;
+  }
+
+  .wcu-page__cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .wcu-page__cta-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcu-page__card {
+    animation: none !important;
+  }
+}

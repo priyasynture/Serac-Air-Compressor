@@ -1,0 +1,73 @@
+.brochure-tab {
+  position: fixed;
+  left: 0;
+  bottom: var(--space-6);
+  z-index: var(--z-brochure);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  padding: var(--space-2) var(--space-1-5);
+  background-color: var(--color-btn-primary);
+  color: var(--color-bg-surface);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  box-shadow: var(--shadow-tab);
+  transition:
+    background-color 300ms ease-out,
+    transform 300ms ease-out;
+}
+
+.brochure-tab:hover {
+  background-color: var(--color-btn-primary-hover);
+  color: var(--color-bg-surface);
+  transform: translateX(4px);
+}
+
+.brochure-tab__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.brochure-tab__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-90deg);
+}
+
+@media (max-width: 768px) {
+  .brochure-tab {
+    bottom: var(--space-2-5);
+    min-width: var(--touch-target-min);
+    padding: var(--space-1-5) var(--space-1);
+    gap: var(--space-1);
+  }
+
+  .brochure-tab__label {
+    font-size: var(--fs-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .brochure-tab {
+    bottom: var(--space-2);
+    min-width: var(--touch-target-min);
+    padding: var(--space-1-5) var(--space-1);
+    gap: var(--space-1);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .brochure-tab__label {
+    font-size: 0.6875rem;
+  }
+
+  .brochure-tab__icon svg {
+    width: 15px;
+    height: 15px;
+  }
+}
