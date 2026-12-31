@@ -65,10 +65,23 @@ button {
   cursor: pointer;
 }
 
+img,
+svg,
+iframe,
+video {
+  max-width: 100%;
+}
+
 img {
   display: block;
-  max-width: 100%;
   height: auto;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
 }
 
 :focus-visible {
@@ -181,6 +194,26 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
+}
+
+@media (max-width: 640px) {
+  .ds-tablist {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .ds-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ds-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: var(--space-1) var(--space-2);
+  }
 }
 
 .ds-tab {

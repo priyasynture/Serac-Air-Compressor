@@ -557,7 +557,27 @@
   }
 
   .hero__eyebrow-line {
-    width: 32px;
+    width: 28px;
+  }
+
+  .hero__eyebrow-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero__title {
+    font-size: clamp(1.45rem, 6.2vw, 1.85rem);
+    overflow-wrap: break-word;
+  }
+
+  .hero__title-line--accent {
+    font-size: clamp(1.125rem, 4.8vw, 1.4rem);
+  }
+
+  .hero__subtext {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    margin-bottom: var(--space-3);
   }
 
   .hero__actions {
