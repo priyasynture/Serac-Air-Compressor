@@ -12,8 +12,13 @@ const GALLERY_FILTERS = [
 ];
 
 /**
- * Equipment, Spares & Video gallery sourced from siteConfig and machineSections.
- * Displays PageBanner cleanly above filterable photo & video cards.
+ * Equipment, Spares & Video gallery arranged cleanly row-by-row:
+ * - Row 1: SERAC Screw Air Compressors (4)
+ * - Row 2: Air Dryers, Storage & Piping (4)
+ * - Row 3: Manufacturing & Core Assembly (4)
+ * - Row 4: Compressor Oils & Spec Labels (4)
+ * - Rows 5-8: Spare Parts & Core Components (16)
+ * - Row 9: Accessories (4)
  */
 export function GalleryPage({
   galleryPage,
@@ -29,17 +34,37 @@ export function GalleryPage({
 }) {
   const [activeTab, setActiveTab] = useState('all');
 
-  const photoItems = [
-    ...(productCategories || []).map((cat) => ({
-      id: `gal-${cat.id}`,
-      group: 'equipment',
-      title: cat.title,
-      tag: cat.tag,
-      src: cat.image.src,
-      alt: cat.image.alt,
-      width: cat.image.width,
-      height: cat.image.height,
-    })),
+  const extra = galleryPage?.extraItems || [];
+  const findExtra = (id) => extra.find((item) => item.id === id);
+  const findCat = (id) => (productCategories || []).find((c) => c.id === id);
+
+  const catToItem = (cat) =>
+    cat
+      ? {
+          id: `gal-${cat.id}`,
+          group: 'equipment',
+          title: cat.title,
+          tag: cat.tag,
+          src: cat.image.src,
+          alt: cat.image.alt,
+          width: cat.image.width,
+          height: cat.image.height,
+        }
+      : null;
+
+  const oilItems = (oils || []).map((oil) => ({
+    id: `gal-${oil.id}`,
+    group: 'spares',
+    title: oil.title || oil.name,
+    tag: 'Compressor Oil',
+    src: oil.photo?.src || oil.image,
+    alt: oil.photo?.alt || oil.title || oil.name,
+    width: oil.photo?.width || 251,
+    height: oil.photo?.height || 248,
+  }));
+
+  const row1Compressors = [
+    catToItem(findCat('screw-compressors')),
     ...(machines || []).map((mach) => ({
       id: `gal-${mach.id}`,
       group: 'equipment',
@@ -50,6 +75,17 @@ export function GalleryPage({
       width: mach.image?.width || 480,
       height: mach.image?.height || 360,
     })),
+    findExtra('gal-ext-enclosed'),
+  ].filter(Boolean);
+
+  const row2DryersPiping = [
+    catToItem(findCat('air-dryers')),
+    findExtra('gal-ext-heatless'),
+    catToItem(findCat('storage-distribution')),
+    findExtra('gal-ext-ppr'),
+  ].filter(Boolean);
+
+  const row3Manufacturing = [
     ...(manufacturing || []).map((mfg) => ({
       id: `gal-${mfg.id}`,
       group: 'equipment',
@@ -60,6 +96,18 @@ export function GalleryPage({
       width: mfg.width || 195,
       height: mfg.height || 192,
     })),
+    findExtra('gal-ext-cutaway'),
+  ].filter(Boolean);
+
+  const row4Oils = [
+    oilItems[0],
+    findExtra('gal-ext-screw-oil-label'),
+    oilItems[1],
+    findExtra('gal-ext-piston-oil-label'),
+    ...oilItems.slice(2),
+  ].filter(Boolean);
+
+  const rows5to8Spares = [
     ...(spares?.items || []).map((part) => ({
       id: `gal-${part.id}`,
       group: 'spares',
@@ -70,27 +118,28 @@ export function GalleryPage({
       width: part.width,
       height: part.height,
     })),
-    ...(oils || []).map((oil) => ({
-      id: `gal-${oil.id}`,
-      group: 'spares',
-      title: oil.title || oil.name,
-      tag: 'Compressor Oil',
-      src: oil.photo?.src || oil.image,
-      alt: oil.photo?.alt || oil.title || oil.name,
-      width: oil.photo?.width || 251,
-      height: oil.photo?.height || 248,
-    })),
-    ...(accessories?.items || []).map((acc) => ({
-      id: `gal-${acc.id}`,
-      group: 'spares',
-      title: acc.name,
-      tag: 'Accessory',
-      src: acc.image,
-      alt: acc.name,
-      width: acc.width,
-      height: acc.height,
-    })),
-    ...(galleryPage?.extraItems || []),
+    findExtra('gal-ext-vfd'),
+    findExtra('gal-ext-element'),
+  ].filter(Boolean);
+
+  const row9Accessories = (accessories?.items || []).map((acc) => ({
+    id: `gal-${acc.id}`,
+    group: 'spares',
+    title: acc.name,
+    tag: 'Accessory',
+    src: acc.image,
+    alt: acc.name,
+    width: acc.width,
+    height: acc.height,
+  }));
+
+  const photoItems = [
+    ...row1Compressors,
+    ...row2DryersPiping,
+    ...row3Manufacturing,
+    ...row4Oils,
+    ...rows5to8Spares,
+    ...row9Accessories,
   ];
 
   const videoList = Array.isArray(videos) ? videos : [];
