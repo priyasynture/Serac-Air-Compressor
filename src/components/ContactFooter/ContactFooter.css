@@ -15,15 +15,17 @@
 
 .contact-footer__logo-link {
   display: inline-block;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg-surface);
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
   margin-bottom: var(--space-2);
 }
 
 .contact-footer__logo {
+  display: block;
   width: auto;
-  height: 44px;
+  height: 52px;
+  background: transparent;
   object-fit: contain;
 }
 

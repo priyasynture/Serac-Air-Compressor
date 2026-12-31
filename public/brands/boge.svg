@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 64" role="img" aria-label="BOGE">
+  <rect x="8" y="14" width="174" height="36" rx="4" fill="#0066B3"/>
+  <circle cx="30" cy="32" r="11" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M25 26 L36 32 L25 38 Z" fill="#FFFFFF"/>
+  <text x="112" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#FFFFFF" letter-spacing="3">BOGE</text>
+</svg>

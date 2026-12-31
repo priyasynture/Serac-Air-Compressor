@@ -28,7 +28,7 @@ export function ContactFooter({
               onClick={(event) => onNavigate(event, company.logo.href)}
             >
               <img
-                src={company.logo.src}
+                src={company.logo.darkSrc || company.logo.src}
                 alt={company.logo.alt}
                 width={company.logo.width}
                 height={company.logo.height}

@@ -2,7 +2,22 @@ import { NextResponse } from 'next/server';
 import { verifyAdmin } from '@/lib/auth';
 import { setSetting } from '@/lib/db';
 
-const ALLOWED_KEYS = new Set(['hero', 'stats', 'company', 'contact', 'footer', 'social', 'seo']);
+const ALLOWED_KEYS = new Set([
+  'hero',
+  'stats',
+  'company',
+  'contact',
+  'footer',
+  'social',
+  'seo',
+  'about',
+  'aboutPage',
+  'faqs',
+  'blogs',
+  'industries',
+  'accessories',
+  'whyChooseUs',
+]);
 
 export async function PUT(request, context) {
   const { error } = verifyAdmin(request);

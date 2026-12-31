@@ -1,4 +1,5 @@
 import _logoImg from '../assets/logo.png';
+import _logoDarkImg from '../assets/logo-dark.png';
 import _heroAutomationImg from '../assets/hero/hero-automation.png';
 import _compressorHeroImg from '../assets/hero/compressor-hero.png';
 import _machineBgImg from '../assets/hero/machine-bg.png';
@@ -55,6 +56,27 @@ import _screwOilLabelImg from '../assets/products/screw-oil-label.png';
 import _pistonOilImg from '../assets/products/piston-oil.png';
 import _pistonOilLabelImg from '../assets/products/piston-oil-label.png';
 
+/* Individual cropped brand logos ("Parts available for") */
+import _bLogoAtlas from '../assets/brands/atlas-copco.png';
+import _bLogoCp from '../assets/brands/chicago-pneumatic.png';
+import _bLogoElgi from '../assets/brands/elgi.png';
+import _bLogoKaeser from '../assets/brands/kaeser.png';
+import _bLogoIr from '../assets/brands/ingersoll-rand.png';
+import _bLogoSullair from '../assets/brands/sullair.png';
+import _bLogoCompair from '../assets/brands/compair.png';
+import _bLogoBoge from '../assets/brands/boge.png';
+import _bLogoFini from '../assets/brands/fini.png';
+import _bLogoBecker from '../assets/brands/becker.png';
+import _bLogoHydrovane from '../assets/brands/hydrovane.png';
+import _bLogoRotair from '../assets/brands/rotair.png';
+import _bLogoFilcom from '../assets/brands/filcom.png';
+import _bLogoMark from '../assets/brands/mark.png';
+import _bLogoBottarini from '../assets/brands/bottarini.png';
+import _bLogoAlup from '../assets/brands/alup.png';
+import _bLogoKirloskar from '../assets/brands/kirloskar.png';
+import _bLogoWorthington from '../assets/brands/worthington.png';
+import _bLogoFuSheng from '../assets/brands/fu-sheng.png';
+
 /* Individual single-machine and single-part clean images (no collage screenshots) */
 import _seracScrew1Img from '../assets/products/serac-screw-compressor-1.png';
 import _seracScrew2Img from '../assets/products/serac-screw-compressor-2.png';
@@ -71,6 +93,7 @@ import _partSingleLineFilterImg from '../assets/products/part-single-line-filter
 
 const _url = (img) => (typeof img === 'string' ? img : img?.src || '');
 const logoImg = _url(_logoImg);
+const logoDarkImg = _url(_logoDarkImg);
 const heroAutomationImg = _url(_heroAutomationImg);
 const compressorHeroImg = _url(_compressorHeroImg);
 const machineBgImg = _url(_machineBgImg);
@@ -119,6 +142,26 @@ const screwOilImg = _url(_screwOilImg);
 const screwOilLabelImg = _url(_screwOilLabelImg);
 const pistonOilImg = _url(_pistonOilImg);
 const pistonOilLabelImg = _url(_pistonOilLabelImg);
+
+const bLogoAtlas = _url(_bLogoAtlas);
+const bLogoCp = _url(_bLogoCp);
+const bLogoElgi = _url(_bLogoElgi);
+const bLogoKaeser = _url(_bLogoKaeser);
+const bLogoIr = _url(_bLogoIr);
+const bLogoSullair = _url(_bLogoSullair);
+const bLogoCompair = _url(_bLogoCompair);
+const bLogoBoge = _url(_bLogoBoge);
+const bLogoFini = _url(_bLogoFini);
+const bLogoBecker = _url(_bLogoBecker);
+const bLogoHydrovane = _url(_bLogoHydrovane);
+const bLogoRotair = _url(_bLogoRotair);
+const bLogoFilcom = _url(_bLogoFilcom);
+const bLogoMark = _url(_bLogoMark);
+const bLogoBottarini = _url(_bLogoBottarini);
+const bLogoAlup = _url(_bLogoAlup);
+const bLogoKirloskar = _url(_bLogoKirloskar);
+const bLogoWorthington = _url(_bLogoWorthington);
+const bLogoFuSheng = _url(_bLogoFuSheng);
 const seracScrew1Img = _url(_seracScrew1Img);
 const seracScrew2Img = _url(_seracScrew2Img);
 const enclosedScrewImg = _url(_enclosedScrewImg);
@@ -144,9 +187,10 @@ export const siteConfig = {
       "With over 26 years of industry expertise, we take pride in being one of India's leading manufacturers and solution providers in the field of compressed air technology.",
     logo: {
       src: logoImg,
+      darkSrc: logoDarkImg,
       alt: 'SERAC Air Compressor logo',
-      width: 390,
-      height: 205,
+      width: 362,
+      height: 183,
       href: '/',
     },
   },
@@ -276,11 +320,11 @@ export const siteConfig = {
     slides: [
       {
         id: 'compressed-air-solutions',
-        eyebrow: '26 YEARS OF EXPERIENCE',
-        headlineLine1: 'Advanced Compressed Air',
-        headlineLine2: 'Solutions',
+        eyebrow: '26 YEARS · SERVICE · QUALITY · VALUE',
+        headlineLine1: 'SERAC AIR INDIA PVT. LTD.',
+        headlineLine2: 'Advanced Compressed Air Solutions',
         subtext:
-          'Screw Air Compressors and Piston Air Compressor Parts Manufacturing, Screw Air Compressor Spare Parts, Compressor Oils.',
+          "With over 26 years of industry expertise, we take pride in being one of India's leading manufacturers and solution providers — Screw Air Compressors and Piston Air Compressor Parts Manufacturing.",
         primaryCta: {
           label: 'Explore Products',
           href: '/products',
@@ -993,6 +1037,27 @@ export const siteConfig = {
       width: 192,
       height: 198,
     },
+    brandLogos: [
+      { id: 'brand-atlas-copco', name: 'Atlas Copco', logo: bLogoAtlas },
+      { id: 'brand-chicago-pneumatic', name: 'Chicago Pneumatic', logo: bLogoCp },
+      { id: 'brand-elgi', name: 'ELGI', logo: bLogoElgi },
+      { id: 'brand-kaeser', name: 'Kaeser', logo: bLogoKaeser },
+      { id: 'brand-ingersoll-rand', name: 'Ingersoll Rand', logo: bLogoIr },
+      { id: 'brand-sullair', name: 'Sullair', logo: bLogoSullair },
+      { id: 'brand-compair', name: 'CompAir', logo: bLogoCompair },
+      { id: 'brand-boge', name: 'BOGE', logo: bLogoBoge },
+      { id: 'brand-fini', name: 'Fini', logo: bLogoFini },
+      { id: 'brand-becker', name: 'Becker', logo: bLogoBecker },
+      { id: 'brand-hydrovane', name: 'Hydrovane', logo: bLogoHydrovane },
+      { id: 'brand-rotair', name: 'Rotair', logo: bLogoRotair },
+      { id: 'brand-filcom', name: 'Filcom', logo: bLogoFilcom },
+      { id: 'brand-mark', name: 'Mark', logo: bLogoMark },
+      { id: 'brand-bottarini', name: 'Bottarini', logo: bLogoBottarini },
+      { id: 'brand-alup', name: 'Alup', logo: bLogoAlup },
+      { id: 'brand-kirloskar', name: 'Kirloskar', logo: bLogoKirloskar },
+      { id: 'brand-worthington', name: 'Worthington', logo: bLogoWorthington },
+      { id: 'brand-fu-sheng', name: 'Fu Sheng', logo: bLogoFuSheng },
+    ],
     allBrands: [
       'Atlas Copco',
       'Chicago Pneumatic',
@@ -1521,5 +1586,87 @@ export const siteConfig = {
       width: 1344,
       height: 756,
     },
+    extraItems: [
+      {
+        id: 'gal-ext-enclosed',
+        group: 'equipment',
+        title: 'Enclosed Screw Air Compressor',
+        tag: 'Screw Air Compressor',
+        src: enclosedScrewImg,
+        alt: 'Enclosed Screw Air Compressor with digital controller',
+        width: 715,
+        height: 1000,
+      },
+      {
+        id: 'gal-ext-heatless',
+        group: 'equipment',
+        title: 'Twin-Tower Heatless Air Dryer',
+        tag: 'Air Dryer',
+        src: heatlessTwinGaugeImg,
+        alt: 'Twin-Tower Heatless Desiccant Air Dryer with gauge',
+        width: 1024,
+        height: 1024,
+      },
+      {
+        id: 'gal-ext-ppr',
+        group: 'equipment',
+        title: 'PPR Air Pipeline Systems',
+        tag: 'Piping',
+        src: pprPipelineImg,
+        alt: 'PPR compressed air pipes, elbows, tees and fittings',
+        width: 1024,
+        height: 1024,
+      },
+      {
+        id: 'gal-ext-cutaway',
+        group: 'equipment',
+        title: 'Screw Element Cutaway',
+        tag: 'Core Assembly',
+        src: screwElementCutawayImg,
+        alt: 'Helical screw element cutaway view',
+        width: 194,
+        height: 191,
+      },
+      {
+        id: 'gal-ext-vfd',
+        group: 'spares',
+        title: 'VFD Drive Unit',
+        tag: 'Spare Part',
+        src: spareVfdImg,
+        alt: 'Variable Frequency Drive unit for screw compressors',
+        width: 1024,
+        height: 1024,
+      },
+      {
+        id: 'gal-ext-element',
+        group: 'spares',
+        title: 'Helical Screw Element',
+        tag: 'Spare Part',
+        src: spareElementImg,
+        alt: 'Precision twin-rotor helical screw element',
+        width: 1024,
+        height: 1024,
+      },
+      {
+        id: 'gal-ext-screw-oil-label',
+        group: 'spares',
+        title: 'Screw Oil Spec Label (5151168)',
+        tag: 'Compressor Oil',
+        src: screwOilLabelImg,
+        alt: 'SERAC Screw Air Compressor Oil specification label Part No. 5151168',
+        width: 251,
+        height: 248,
+      },
+      {
+        id: 'gal-ext-piston-oil-label',
+        group: 'spares',
+        title: 'Piston Oil SC 300 Label (2121220)',
+        tag: 'Compressor Oil',
+        src: pistonOilLabelImg,
+        alt: 'SERAC Piston Air Compressor Oil SC 300 label Part No. 2121220',
+        width: 251,
+        height: 250,
+      },
+    ],
   },
 };

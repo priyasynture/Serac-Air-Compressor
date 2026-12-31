@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="Chicago Pneumatic">
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#D12026" stroke-width="5"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#D12026" letter-spacing="-1">CP</text>
+  <text x="68" y="29" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21" fill="#1A1A1A">Chicago</text>
+  <text x="68" y="50" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21" fill="#1A1A1A">Pneumatic</text>
+</svg>

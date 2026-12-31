@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
-import { db, IS_SERVERLESS, UPLOADS_DIR, setSetting } from './db.js';
+import { db, getSetting, IS_SERVERLESS, UPLOADS_DIR, setSetting } from './db.js';
 
 const ASSETS_DIR = path.join(process.cwd(), 'src', 'assets');
 
@@ -74,11 +74,11 @@ export function seedDatabase() {
 
   if (db.prepare('SELECT COUNT(*) AS count FROM settings').get().count === 0) {
     setSetting('hero', {
-      eyebrow: '26 YEARS OF EXPERIENCE',
-      headlineLine1: 'Advanced Compressed Air',
-      headlineLine2: 'Solutions',
+      eyebrow: '26 YEARS · SERVICE · QUALITY · VALUE',
+      headlineLine1: 'SERAC AIR INDIA PVT. LTD.',
+      headlineLine2: 'Advanced Compressed Air Solutions',
       subtext:
-        'Screw Air Compressors and Piston Air Compressor Parts Manufacturing, Screw Air Compressor Spare Parts, Compressor Oils.',
+        "With over 26 years of industry expertise, we take pride in being one of India's leading manufacturers and solution providers — Screw Air Compressors and Piston Air Compressor Parts Manufacturing.",
       primaryCtaLabel: 'Explore Products',
       primaryCtaHref: '/products',
       secondaryCtaLabel: 'Enquire Now',
@@ -258,6 +258,164 @@ export function seedDatabase() {
     stmt.run('mfg-1', 'Filter production line', 'Production', mfgLineImg, 'SERAC Air India filter production line', 1);
     stmt.run('mfg-2', 'Filter testing', 'Quality Testing', mfgTestImg, 'SERAC Air India filter testing machine', 2);
     stmt.run('mfg-3', 'Separator assembly', 'Assembly', mfgSepImg, 'SERAC Air India separator assembly', 3);
+  }
+
+  // Idempotently seed additional dynamic sections without overwriting existing admin edits
+  if (!getSetting('about')) {
+    setSetting('about', {
+      eyebrow: 'ABOUT US',
+      heading: 'Manufacturing & Engineering Compressed Air Systems',
+      description:
+        "With over 26 years of industry expertise, we take pride in being one of India's leading manufacturers and solution providers in the field of compressed air technology.",
+      highlights: [
+        'Screw Air Compressors and Piston Air Compressor Parts Manufacturing',
+        'Screw Air Compressor Spare Parts',
+        'Compressor Oils',
+        'Refrigerated & Heatless Air Dryers, Filters & PPR Air Pipe Line',
+      ],
+      ctaLabel: 'Know More',
+      ctaHref: '/about',
+    });
+  }
+
+  if (!getSetting('faqs')) {
+    setSetting('faqs', {
+      eyebrow: 'FREQUENTLY ASKED QUESTIONS',
+      heading: 'Compressed Air System FAQs',
+      subheading: 'Clear answers on sizing, drive type, moisture control, servicing, and spare parts.',
+      items: [
+        {
+          id: 'faq-hp',
+          question: 'How do I choose the right compressor HP for my facility?',
+          answer:
+            'Compressor HP depends on total plant air demand (CFM), required operating pressure, and simultaneous equipment usage. SERAC Air India Pvt. Ltd. offers VFD and Fixed Speed screw compressors from 5HP to 200HP and Oil-Free models from 3HP to 60HP.',
+        },
+        {
+          id: 'faq-vfd',
+          question: 'What is the difference between Fixed Speed and VFD screw compressors?',
+          answer:
+            'A Fixed Speed screw compressor runs at a constant motor speed for steady demand. A VFD screw compressor varies motor speed to match fluctuating demand, helping minimize wasted energy.',
+        },
+        {
+          id: 'faq-dryer',
+          question: 'Why should I use an air dryer with my screw compressor?',
+          answer:
+            'Using a Refrigerated Air Dryer (5 to 5000 CFM) or Heatless Air Dryer (5 to 1000 CFM) removes moisture before it reaches pneumatic tools, valves, or finished products.',
+        },
+        {
+          id: 'faq-spares',
+          question: 'Do you supply replacement spare parts and accessories?',
+          answer:
+            'Yes. We stock air filters, oil filters, line filters, separators, gaskets, thermostatic valve kits, hoses, coolers, controllers, drain valves, check valve kits, unloader/intake valves, repair kits, reciprocating parts, and compressor oils.',
+        },
+      ],
+    });
+  }
+
+  if (!getSetting('industries')) {
+    setSetting('industries', {
+      eyebrow: 'APPLICATIONS',
+      heading: 'Industries We Serve',
+      subheading: 'Engineered compressed air, drying, and distribution systems catering to diverse industrial needs.',
+      items: [
+        { id: 'ind-mfg', iconId: 'manufacturing', name: 'Manufacturing' },
+        { id: 'ind-pharma', iconId: 'pharmaceutical', name: 'Pharmaceutical' },
+        { id: 'ind-food', iconId: 'food', name: 'Food and Beverage' },
+        { id: 'ind-textile', iconId: 'textile', name: 'Textile' },
+        { id: 'ind-pack', iconId: 'packaging', name: 'Packaging' },
+        { id: 'ind-auto', iconId: 'automotive', name: 'Automotive' },
+        { id: 'ind-plastics', iconId: 'plastics', name: 'Plastics' },
+        { id: 'ind-eng', iconId: 'engineering', name: 'Engineering' },
+      ],
+    });
+  }
+
+  if (!getSetting('whyChooseUs')) {
+    setSetting('whyChooseUs', {
+      eyebrow: 'WHY SERAC',
+      heading: 'Why Choose Us?',
+      items: [
+        {
+          id: 'in-house',
+          title: 'In-house Manufacturing Expertise',
+          description: 'Dedicated technical teams design and assemble compressed air units with direct in-house manufacturing control.',
+        },
+        {
+          id: 'end-to-end',
+          title: 'End-to-End Air Solution Provider',
+          description: 'Complete system coverage spanning compressors, air dryers, receiver tanks, PPR pipelines, and accessories.',
+        },
+        {
+          id: 'customization',
+          title: 'Customization Available for Special Requirements',
+          description: 'Flexible configurations adapted to match specialized industrial capacity and plant layout requirements.',
+        },
+        {
+          id: 'timely',
+          title: 'Proven Record of Timely Deliveries',
+          description: 'Consistent execution focused on dependable dispatch timelines for industrial installations.',
+        },
+        {
+          id: 'support',
+          title: 'Long-Term Support & Spare Parts Availability',
+          description: 'Ongoing post-installation backing with stocked compressor spare parts and service support.',
+        },
+      ],
+    });
+  }
+
+  if (!getSetting('accessories')) {
+    setSetting('accessories', {
+      eyebrow: 'ACCESSORIES',
+      heading: 'Accessories',
+      subheading: 'Essential valves, monitoring gauges, and compressor oil supporting compressed air systems.',
+      items: [
+        { id: 'acc-drain', name: 'Auto-Drain Valve', image: spDrain },
+        { id: 'acc-gauge', name: 'Gauge Meter', image: copyAsset('products/acc-gauge.png', 'acc-gauge.png') },
+        { id: 'acc-safety', name: 'Safety Valve Screw', image: copyAsset('products/acc-safety.png', 'acc-safety.png') },
+        { id: 'acc-oil', name: 'Compressor Oil', image: screwOilImg },
+      ],
+    });
+  }
+
+  if (!getSetting('blogs')) {
+    setSetting('blogs', {
+      eyebrow: 'TECHNICAL INSIGHTS & ENGINEERING NOTES',
+      heading: 'Compressed Air System Guides & Articles',
+      subheading: 'Technical guides on screw compressors, air dryers, storage piping, and OEM spare parts.',
+      articles: [
+        {
+          id: 'blog-vfd-fixed',
+          tag: 'Compressors',
+          categoryId: 'compressors',
+          readTime: '3 min read',
+          title: 'Choosing Between VFD & Fixed Speed Screw Compressors (5HP to 200HP)',
+          summary:
+            'Match Variable Frequency Drive compressors to fluctuating multi-shift loads or deploy Fixed Speed units where plant demand stays steady.',
+          body: 'SERAC Air India Pvt. Ltd. offers both VFD and Fixed Speed rotary screw air compressors from 5HP to 200HP. When demand fluctuates, a VFD drive adjusts motor RPM continuously to match plant usage.',
+        },
+        {
+          id: 'blog-dryers',
+          tag: 'Air Dryers',
+          categoryId: 'dryers',
+          readTime: '4 min read',
+          title: 'Refrigerated (5–5000 CFM) vs. Heatless (5–1000 CFM) Air Dryers',
+          summary:
+            'Control moisture condensation inside pipelines by matching cooling-based or twin-tower desiccant drying to your plant process.',
+          body: 'Refrigerated Type Air Dryers (5 to 5000 CFM) chill incoming compressed air so moisture discharges cleanly. Heatless twin-tower desiccant dryers (5 to 1000 CFM) deliver very low moisture levels.',
+        },
+        {
+          id: 'blog-spares',
+          tag: 'Maintenance',
+          categoryId: 'maintenance',
+          readTime: '4 min read',
+          title: 'Essential Screw Compressor Spare Parts & Thermal Health',
+          summary:
+            'Timely replacement of oil filters, air filters, separators, coolers, and control valves prevents unscheduled downtime.',
+          body: 'Keep intake air filters, oil filters, separators, thermostatic valves, hoses, coolers, and controllers maintained on schedule using genuine spare parts and dedicated SERAC compressor oils.',
+        },
+      ],
+    });
   }
 }
 

@@ -18,7 +18,10 @@ const GALLERY_FILTERS = [
 export function GalleryPage({
   galleryPage,
   productCategories,
+  machines,
   spares,
+  oils,
+  manufacturing,
   accessories,
   videos,
   onOpenVideo,
@@ -37,6 +40,26 @@ export function GalleryPage({
       width: cat.image.width,
       height: cat.image.height,
     })),
+    ...(machines || []).map((mach) => ({
+      id: `gal-${mach.id}`,
+      group: 'equipment',
+      title: mach.title,
+      tag: mach.categoryLabel || 'Screw Air Compressor',
+      src: mach.image?.src || mach.image,
+      alt: mach.image?.alt || mach.title,
+      width: mach.image?.width || 480,
+      height: mach.image?.height || 360,
+    })),
+    ...(manufacturing || []).map((mfg) => ({
+      id: `gal-${mfg.id}`,
+      group: 'equipment',
+      title: mfg.caption,
+      tag: mfg.tag || 'Manufacturing',
+      src: mfg.image,
+      alt: mfg.alt || mfg.caption,
+      width: mfg.width || 195,
+      height: mfg.height || 192,
+    })),
     ...(spares?.items || []).map((part) => ({
       id: `gal-${part.id}`,
       group: 'spares',
@@ -46,6 +69,16 @@ export function GalleryPage({
       alt: part.name,
       width: part.width,
       height: part.height,
+    })),
+    ...(oils || []).map((oil) => ({
+      id: `gal-${oil.id}`,
+      group: 'spares',
+      title: oil.title || oil.name,
+      tag: 'Compressor Oil',
+      src: oil.photo?.src || oil.image,
+      alt: oil.photo?.alt || oil.title || oil.name,
+      width: oil.photo?.width || 251,
+      height: oil.photo?.height || 248,
     })),
     ...(accessories?.items || []).map((acc) => ({
       id: `gal-${acc.id}`,
@@ -57,6 +90,7 @@ export function GalleryPage({
       width: acc.width,
       height: acc.height,
     })),
+    ...(galleryPage?.extraItems || []),
   ];
 
   const videoList = Array.isArray(videos) ? videos : [];

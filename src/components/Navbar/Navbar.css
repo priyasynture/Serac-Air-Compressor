@@ -58,8 +58,10 @@
 }
 
 .navbar__logo {
+  display: block;
   width: auto;
-  height: 52px;
+  height: 48px;
+  background: transparent;
   object-fit: contain;
   transform-origin: left center;
   transition: transform 320ms ease-out;

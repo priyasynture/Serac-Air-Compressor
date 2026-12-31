@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" role="img" aria-label="CompAir">
+  <polygon points="28,16 40,28 28,40 16,28" fill="#004C97"/>
+  <polygon points="22,28 34,40 22,48 10,40" fill="#0077C8"/>
+  <polygon points="34,28 46,40 34,48 22,40" fill="#003366"/>
+  <text x="58" y="40" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="26" fill="#003B71" letter-spacing="-0.3">CompAir</text>
+</svg>

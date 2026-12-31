@@ -20,9 +20,15 @@ const TABS = [
   { id: 'brands', label: 'Brands' },
   { id: 'manufacturing', label: 'Manufacturing' },
   { id: 'hero', label: 'Hero & Stats' },
+  { id: 'about', label: 'About & Why Us' },
+  { id: 'accessories', label: 'Accessories' },
+  { id: 'faqs', label: 'FAQs' },
+  { id: 'blogs', label: 'Blogs' },
+  { id: 'industries', label: 'Industries' },
   { id: 'company', label: 'Company & Contact' },
   { id: 'seo', label: 'SEO per Page' },
   { id: 'enquiries', label: 'Enquiries' },
+  { id: 'account', label: 'Account' },
 ];
 
 const SEO_PAGES = [
@@ -110,6 +116,7 @@ export function AdminPage({ onNavigate, onSiteUpdated }) {
   const [enquiries, setEnquiries] = useState([]);
   const [enqSearch, setEnqSearch] = useState('');
   const [enqStatus, setEnqStatus] = useState('');
+  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '' });
 
   // Modal editor state for list resources
   const [editor, setEditor] = useState(null); // { resource, item, isNew }
@@ -642,6 +649,271 @@ export function AdminPage({ onNavigate, onSiteUpdated }) {
               ))}
               <Button variant="primary" size="sm" disabled={saving} onClick={() => saveSettings('stats', settings.stats)}>
                 {saving ? 'Saving...' : 'Save Stats'}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'about' && (
+          <div className="adm-stack">
+            <h1 className="adm-heading">About &amp; Why Choose Us</h1>
+            <div className="adm-card">
+              <h2 className="adm-subhead">About Section</h2>
+              <div className="adm-grid-2">
+                <div className="adm-field">
+                  <label className="adm-label">Eyebrow</label>
+                  <input className="adm-input" value={settings.about?.eyebrow || ''} onChange={(e) => setSettings((p) => ({ ...p, about: { ...(p.about || {}), eyebrow: e.target.value } }))} />
+                </div>
+                <div className="adm-field">
+                  <label className="adm-label">Heading</label>
+                  <input className="adm-input" value={settings.about?.heading || ''} onChange={(e) => setSettings((p) => ({ ...p, about: { ...(p.about || {}), heading: e.target.value } }))} />
+                </div>
+              </div>
+              <div className="adm-field">
+                <label className="adm-label">Description</label>
+                <textarea className="adm-input" rows={3} value={settings.about?.description || ''} onChange={(e) => setSettings((p) => ({ ...p, about: { ...(p.about || {}), description: e.target.value } }))} />
+              </div>
+              <div className="adm-field">
+                <label className="adm-label">Highlights (one per line)</label>
+                <textarea
+                  className="adm-input"
+                  rows={4}
+                  value={(settings.about?.highlights || []).join('\n')}
+                  onChange={(e) => setSettings((p) => ({ ...p, about: { ...(p.about || {}), highlights: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean) } }))}
+                />
+              </div>
+              <Button variant="primary" size="sm" disabled={saving} onClick={() => saveSettings('about', settings.about)}>
+                {saving ? 'Saving...' : 'Save About'}
+              </Button>
+            </div>
+
+            <div className="adm-card">
+              <h2 className="adm-subhead">Why Choose Us</h2>
+              <div className="adm-field">
+                <label className="adm-label">Heading</label>
+                <input className="adm-input" value={settings.whyChooseUs?.heading || ''} onChange={(e) => setSettings((p) => ({ ...p, whyChooseUs: { ...(p.whyChooseUs || {}), heading: e.target.value } }))} />
+              </div>
+              {(settings.whyChooseUs?.items || []).map((item, idx) => (
+                <div key={item.id || idx} className="adm-grid-2">
+                  <input className="adm-input" placeholder="Title" value={item.title || ''} onChange={(e) => {
+                    const next = [...(settings.whyChooseUs?.items || [])];
+                    next[idx] = { ...item, title: e.target.value };
+                    setSettings((p) => ({ ...p, whyChooseUs: { ...(p.whyChooseUs || {}), items: next } }));
+                  }} />
+                  <input className="adm-input" placeholder="Description" value={item.description || ''} onChange={(e) => {
+                    const next = [...(settings.whyChooseUs?.items || [])];
+                    next[idx] = { ...item, description: e.target.value };
+                    setSettings((p) => ({ ...p, whyChooseUs: { ...(p.whyChooseUs || {}), items: next } }));
+                  }} />
+                </div>
+              ))}
+              <div className="adm-inline-actions">
+                <Button variant="secondary" size="sm" onClick={() => setSettings((p) => ({ ...p, whyChooseUs: { ...(p.whyChooseUs || {}), items: [...(p.whyChooseUs?.items || []), { id: `why-${Date.now()}`, title: '', description: '' }] } }))}>
+                  Add Point
+                </Button>
+                <Button variant="primary" size="sm" disabled={saving} onClick={() => saveSettings('whyChooseUs', settings.whyChooseUs)}>
+                  {saving ? 'Saving...' : 'Save Why Choose Us'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'accessories' && (
+          <div className="adm-stack">
+            <h1 className="adm-heading">Accessories</h1>
+            <div className="adm-card">
+              {(settings.accessories?.items || []).map((item, idx) => (
+                <div key={item.id || idx} className="adm-card">
+                  <div className="adm-grid-2">
+                    <input className="adm-input" placeholder="Accessory Name" value={item.name || ''} onChange={(e) => {
+                      const next = [...(settings.accessories?.items || [])];
+                      next[idx] = { ...item, name: e.target.value };
+                      setSettings((p) => ({ ...p, accessories: { ...(p.accessories || {}), items: next } }));
+                    }} />
+                    <button type="button" className="adm-mini-btn adm-mini-btn--danger" onClick={() => {
+                      const next = (settings.accessories?.items || []).filter((_, i) => i !== idx);
+                      setSettings((p) => ({ ...p, accessories: { ...(p.accessories || {}), items: next } }));
+                    }}>
+                      Remove
+                    </button>
+                  </div>
+                  <ImageField label="Accessory Image" value={item.image || ''} onChange={(url) => {
+                    const next = [...(settings.accessories?.items || [])];
+                    next[idx] = { ...item, image: url };
+                    setSettings((p) => ({ ...p, accessories: { ...(p.accessories || {}), items: next } }));
+                  }} onError={(msg) => notify('error', msg)} />
+                </div>
+              ))}
+              <div className="adm-inline-actions">
+                <Button variant="secondary" size="sm" onClick={() => setSettings((p) => ({ ...p, accessories: { ...(p.accessories || {}), items: [...(p.accessories?.items || []), { id: `acc-${Date.now()}`, name: '', image: '' }] } }))}>
+                  Add Accessory
+                </Button>
+                <Button variant="primary" size="sm" disabled={saving} onClick={() => saveSettings('accessories', settings.accessories)}>
+                  {saving ? 'Saving...' : 'Save Accessories'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'faqs' && (
+          <div className="adm-stack">
+            <h1 className="adm-heading">FAQs</h1>
+            <div className="adm-card">
+              {(settings.faqs?.items || []).map((item, idx) => (
+                <div key={item.id || idx} className="adm-card">
+                  <input className="adm-input" placeholder="Question" value={item.question || ''} onChange={(e) => {
+                    const next = [...(settings.faqs?.items || [])];
+                    next[idx] = { ...item, question: e.target.value };
+                    setSettings((p) => ({ ...p, faqs: { ...(p.faqs || {}), items: next } }));
+                  }} />
+                  <textarea className="adm-input" rows={2} placeholder="Answer" value={item.answer || ''} onChange={(e) => {
+                    const next = [...(settings.faqs?.items || [])];
+                    next[idx] = { ...item, answer: e.target.value };
+                    setSettings((p) => ({ ...p, faqs: { ...(p.faqs || {}), items: next } }));
+                  }} />
+                  <div>
+                    <button type="button" className="adm-mini-btn adm-mini-btn--danger" onClick={() => {
+                      const next = (settings.faqs?.items || []).filter((_, i) => i !== idx);
+                      setSettings((p) => ({ ...p, faqs: { ...(p.faqs || {}), items: next } }));
+                    }}>
+                      Remove FAQ
+                    </button>
+                  </div>
+                </div>
+              ))}
+              <div className="adm-inline-actions">
+                <Button variant="secondary" size="sm" onClick={() => setSettings((p) => ({ ...p, faqs: { ...(p.faqs || {}), items: [...(p.faqs?.items || []), { id: `faq-${Date.now()}`, question: '', answer: '' }] } }))}>
+                  Add FAQ
+                </Button>
+                <Button variant="primary" size="sm" disabled={saving} onClick={() => saveSettings('faqs', settings.faqs)}>
+                  {saving ? 'Saving...' : 'Save FAQs'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'blogs' && (
+          <div className="adm-stack">
+            <h1 className="adm-heading">Blogs &amp; Technical Guides</h1>
+            <div className="adm-card">
+              {(settings.blogs?.articles || []).map((art, idx) => (
+                <div key={art.id || idx} className="adm-card">
+                  <div className="adm-grid-2">
+                    <input className="adm-input" placeholder="Title" value={art.title || ''} onChange={(e) => {
+                      const next = [...(settings.blogs?.articles || [])];
+                      next[idx] = { ...art, title: e.target.value };
+                      setSettings((p) => ({ ...p, blogs: { ...(p.blogs || {}), articles: next } }));
+                    }} />
+                    <input className="adm-input" placeholder="Tag (e.g. Compressors)" value={art.tag || ''} onChange={(e) => {
+                      const next = [...(settings.blogs?.articles || [])];
+                      next[idx] = { ...art, tag: e.target.value };
+                      setSettings((p) => ({ ...p, blogs: { ...(p.blogs || {}), articles: next } }));
+                    }} />
+                  </div>
+                  <textarea className="adm-input" rows={2} placeholder="Short summary" value={art.summary || ''} onChange={(e) => {
+                    const next = [...(settings.blogs?.articles || [])];
+                    next[idx] = { ...art, summary: e.target.value };
+                    setSettings((p) => ({ ...p, blogs: { ...(p.blogs || {}), articles: next } }));
+                  }} />
+                  <textarea className="adm-input" rows={3} placeholder="Article paragraphs (one per line)" value={art.body || ''} onChange={(e) => {
+                    const next = [...(settings.blogs?.articles || [])];
+                    next[idx] = { ...art, body: e.target.value };
+                    setSettings((p) => ({ ...p, blogs: { ...(p.blogs || {}), articles: next } }));
+                  }} />
+                  <ImageField label="Cover Image (optional)" value={art.image || ''} onChange={(url) => {
+                    const next = [...(settings.blogs?.articles || [])];
+                    next[idx] = { ...art, image: url };
+                    setSettings((p) => ({ ...p, blogs: { ...(p.blogs || {}), articles: next } }));
+                  }} onError={(msg) => notify('error', msg)} />
+                  <div>
+                    <button type="button" className="adm-mini-btn adm-mini-btn--danger" onClick={() => {
+                      const next = (settings.blogs?.articles || []).filter((_, i) => i !== idx);
+                      setSettings((p) => ({ ...p, blogs: { ...(p.blogs || {}), articles: next } }));
+                    }}>
+                      Remove Article
+                    </button>
+                  </div>
+                </div>
+              ))}
+              <div className="adm-inline-actions">
+                <Button variant="secondary" size="sm" onClick={() => setSettings((p) => ({ ...p, blogs: { ...(p.blogs || {}), articles: [...(p.blogs?.articles || []), { id: `blog-${Date.now()}`, title: '', tag: 'Guide', categoryId: 'compressors', readTime: '3 min read', summary: '', body: '' }] } }))}>
+                  Add Article
+                </Button>
+                <Button variant="primary" size="sm" disabled={saving} onClick={() => saveSettings('blogs', settings.blogs)}>
+                  {saving ? 'Saving...' : 'Save Blogs'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'industries' && (
+          <div className="adm-stack">
+            <h1 className="adm-heading">Industries We Serve</h1>
+            <div className="adm-card">
+              <div className="adm-field">
+                <label className="adm-label">Heading</label>
+                <input className="adm-input" value={settings.industries?.heading || ''} onChange={(e) => setSettings((p) => ({ ...p, industries: { ...(p.industries || {}), heading: e.target.value } }))} />
+              </div>
+              <div className="adm-field">
+                <label className="adm-label">Subheading</label>
+                <input className="adm-input" value={settings.industries?.subheading || ''} onChange={(e) => setSettings((p) => ({ ...p, industries: { ...(p.industries || {}), subheading: e.target.value } }))} />
+              </div>
+              {(settings.industries?.items || []).map((item, idx) => (
+                <div key={item.id || idx} className="adm-grid-2">
+                  <input className="adm-input" placeholder="Industry Name" value={item.name || ''} onChange={(e) => {
+                    const next = [...(settings.industries?.items || [])];
+                    next[idx] = { ...item, name: e.target.value };
+                    setSettings((p) => ({ ...p, industries: { ...(p.industries || {}), items: next } }));
+                  }} />
+                  <button type="button" className="adm-mini-btn adm-mini-btn--danger" onClick={() => {
+                    const next = (settings.industries?.items || []).filter((_, i) => i !== idx);
+                    setSettings((p) => ({ ...p, industries: { ...(p.industries || {}), items: next } }));
+                  }}>
+                    Remove
+                  </button>
+                </div>
+              ))}
+              <div className="adm-inline-actions">
+                <Button variant="secondary" size="sm" onClick={() => setSettings((p) => ({ ...p, industries: { ...(p.industries || {}), items: [...(p.industries?.items || []), { id: `ind-${Date.now()}`, iconId: 'manufacturing', name: '' }] } }))}>
+                  Add Industry
+                </Button>
+                <Button variant="primary" size="sm" disabled={saving} onClick={() => saveSettings('industries', settings.industries)}>
+                  {saving ? 'Saving...' : 'Save Industries'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'account' && (
+          <div className="adm-stack">
+            <h1 className="adm-heading">Admin Account &amp; Password</h1>
+            <div className="adm-card">
+              <div className="adm-field">
+                <label className="adm-label">Current Password</label>
+                <input type="password" className="adm-input" value={pwForm.currentPassword} onChange={(e) => setPwForm((p) => ({ ...p, currentPassword: e.target.value }))} />
+              </div>
+              <div className="adm-field">
+                <label className="adm-label">New Password (min 8 characters)</label>
+                <input type="password" className="adm-input" value={pwForm.newPassword} onChange={(e) => setPwForm((p) => ({ ...p, newPassword: e.target.value }))} />
+              </div>
+              <Button variant="primary" size="sm" disabled={saving} onClick={async () => {
+                setSaving(true);
+                try {
+                  await apiRequest('/api/auth/change-password', { method: 'POST', body: pwForm, auth: true });
+                  setPwForm({ currentPassword: '', newPassword: '' });
+                  notify('success', 'Password updated successfully.');
+                } catch (err) {
+                  notify('error', err.message || 'Failed to update password.');
+                } finally {
+                  setSaving(false);
+                }
+              }}>
+                {saving ? 'Updating...' : 'Update Password'}
               </Button>
             </div>
           </div>

@@ -308,7 +308,22 @@ export function SiteShell({ initialSite = null }) {
       : siteConfig.compressorOils;
   const mergedBrands =
     Array.isArray(apiSite?.brands) && apiSite.brands.length > 0
-      ? { ...siteConfig.brandParts, allBrands: apiSite.brands.map((b) => b.name) }
+      ? {
+          ...siteConfig.brandParts,
+          allBrands: apiSite.brands.map((b) => b.name),
+          brandLogos: apiSite.brands.map((b) => {
+            const fallback = (siteConfig.brandParts.brandLogos || []).find(
+              (f) => f.name.toLowerCase() === b.name.toLowerCase()
+            );
+            // Prefer dedicated cropped individual logo when DB still stores old collage card
+            const isOldCollage = typeof b.logo === 'string' && b.logo.includes('/uploads/brand-');
+            return {
+              id: b.id,
+              name: b.name,
+              logo: (!isOldCollage && b.logo) || fallback?.logo || '',
+            };
+          }),
+        }
       : siteConfig.brandParts;
   const mergedManufacturing =
     Array.isArray(apiSite?.manufacturing) && apiSite.manufacturing.length > 0
@@ -329,6 +344,167 @@ export function SiteShell({ initialSite = null }) {
         }
       : siteConfig.manufacturingGallery;
 
+  const mergedAbout = apiSettings.about
+    ? {
+        ...siteConfig.about,
+        ...apiSettings.about,
+        stats: mergedStats.slice(0, 3).map((s) => ({
+          id: s.id,
+          value: `${s.prefix || ''}${s.target}${s.suffix || ''}`,
+          label: s.label,
+        })),
+      }
+    : siteConfig.about;
+
+  const mergedFaq = apiSettings.faqs
+    ? { ...machineSections.faqAccordion, ...apiSettings.faqs }
+    : machineSections.faqAccordion;
+
+  const mergedIndustries = apiSettings.industries
+    ? { ...machineSections.industriesGrid, ...apiSettings.industries }
+    : machineSections.industriesGrid;
+
+  const mergedWhyChooseUs = apiSettings.whyChooseUs
+    ? { ...siteConfig.whyChooseUs, ...apiSettings.whyChooseUs }
+    : siteConfig.whyChooseUs;
+
+  const mergedAccessories = apiSettings.accessories
+    ? {
+        ...siteConfig.accessoriesSection,
+        ...apiSettings.accessories,
+        items: (apiSettings.accessories.items || []).map((acc) => {
+          const fallback = siteConfig.accessoriesSection.items.find((f) => f.id === acc.id);
+          return {
+            ...acc,
+            image: acc.image || fallback?.image || '',
+            width: fallback?.width || 1024,
+            height: fallback?.height || 1024,
+          };
+        }),
+      }
+    : siteConfig.accessoriesSection;
+
+  const mergedBlogs = apiSettings.blogs
+    ? {
+        ...blogsData,
+        eyebrow: apiSettings.blogs.eyebrow || blogsData.eyebrow,
+        heading: apiSettings.blogs.heading || blogsData.heading,
+        subheading: apiSettings.blogs.subheading || blogsData.subheading,
+        articles: (apiSettings.blogs.articles || []).map((art, idx) => {
+          const fallback = blogsData.articles.find((f) => f.id === art.id) || blogsData.articles[idx];
+          return {
+            ...(fallback || {}),
+            id: art.id || `blog-${idx + 1}`,
+            code: String(idx + 1).padStart(2, '0'),
+            tag: art.tag || fallback?.tag || 'Guide',
+            categoryId: art.categoryId || fallback?.categoryId || 'compressors',
+            readTime: art.readTime || fallback?.readTime || '3 min read',
+            title: art.title || fallback?.title || '',
+            summary: art.summary || fallback?.summary || '',
+            paragraphs: art.body
+              ? art.body.split('\n').map((p) => p.trim()).filter(Boolean)
+              : fallback?.paragraphs || [],
+            image: art.image
+              ? { src: art.image, alt: art.title || 'Article', width: 1200, height: 720 }
+              : fallback?.image || blogsData.bannerImage,
+            takeaways: Array.isArray(art.takeaways) ? art.takeaways : fallback?.takeaways || [],
+            recommendedProducts: fallback?.recommendedProducts || [],
+            enquiryProduct: art.enquiryProduct || fallback?.enquiryProduct || 'Screw Air Compressor Spare Parts',
+          };
+        }),
+      }
+    : blogsData;
+
+  // Sync /products catalog dynamically with live DB rows (keeping Air Dryers & Storage categories intact)
+  const mergedProductCatalog = {
+    ...siteConfig.productCatalog,
+    categories: siteConfig.productCatalog.categories.map((cat) => {
+      if (cat.id === 'screw-compressors' && Array.isArray(apiSite?.machines) && apiSite.machines.length > 0) {
+        return {
+          ...cat,
+          items: apiSite.machines.map((m) => {
+            const fallback = cat.items.find((f) => f.id === m.id || f.name.includes(m.title.slice(0, 12)));
+            return {
+              id: m.id,
+              name: m.title,
+              info: m.description,
+              image: m.image || fallback?.image || '',
+              width: fallback?.width || 480,
+              height: fallback?.height || 360,
+              enquiryProduct: m.enquiryProduct || m.title,
+            };
+          }),
+        };
+      }
+      if (cat.id === 'spare-parts' && Array.isArray(apiSite?.spareParts) && apiSite.spareParts.length > 0) {
+        return {
+          ...cat,
+          items: apiSite.spareParts.map((sp) => {
+            const fallback = cat.items.find((f) => f.name.toLowerCase() === sp.name.toLowerCase());
+            return {
+              id: sp.id,
+              name: sp.name,
+              info: sp.description || [sp.category, sp.brand, sp.partNumber].filter(Boolean).join(' · '),
+              image: sp.image || fallback?.image || '',
+              width: fallback?.width || 240,
+              height: fallback?.height || 240,
+              enquiryProduct: sp.name,
+            };
+          }),
+        };
+      }
+      if (cat.id === 'compressor-oils' && Array.isArray(apiSite?.oils) && apiSite.oils.length > 0) {
+        return {
+          ...cat,
+          items: apiSite.oils.map((oil) => {
+            const fallback = cat.items.find((f) => f.id === oil.id || f.name.toLowerCase().includes(oil.name.toLowerCase().slice(0, 10)));
+            return {
+              id: oil.id,
+              name: `${oil.name}${oil.packSize ? ` (${oil.packSize})` : ''}`,
+              info: [oil.partNo ? `Part No. ${oil.partNo}` : '', oil.mrp ? `MRP ${oil.mrp}` : '', oil.workingLife].filter(Boolean).join(' · '),
+              image: oil.image || fallback?.image || '',
+              width: 251,
+              height: 248,
+              enquiryProduct: oil.enquiryProduct || oil.name,
+            };
+          }),
+        };
+      }
+      if (cat.id === 'manufacturing' && Array.isArray(apiSite?.manufacturing) && apiSite.manufacturing.length > 0) {
+        return {
+          ...cat,
+          items: apiSite.manufacturing.map((mf) => {
+            const fallback = cat.items.find((f) => f.id === mf.id);
+            return {
+              id: mf.id,
+              name: mf.caption,
+              info: mf.tag,
+              image: mf.image || fallback?.image || '',
+              width: 195,
+              height: 192,
+              enquiryProduct: 'Screw Air Compressor Spare Parts',
+            };
+          }),
+        };
+      }
+      if (cat.id === 'accessories') {
+        return {
+          ...cat,
+          items: mergedAccessories.items.map((acc) => ({
+            id: acc.id,
+            name: acc.name,
+            info: 'Compressed air system accessory.',
+            image: acc.image,
+            width: acc.width || 1024,
+            height: acc.height || 1024,
+            enquiryProduct: acc.name,
+          })),
+        };
+      }
+      return cat;
+    }),
+  };
+
   useEffect(() => {
     const seo = apiSettings.seo?.[activePage];
     document.title = seo?.title || PAGE_TITLES[activePage] || PAGE_TITLES.home;
@@ -344,9 +520,9 @@ export function SiteShell({ initialSite = null }) {
   }, [activePage]);
 
   const whyChooseUsPageData = {
-    ...siteConfig.whyChooseUs,
-    highlights: siteConfig.about.stats,
-    items: siteConfig.whyChooseUs.items.map((item, idx) => ({
+    ...mergedWhyChooseUs,
+    highlights: mergedAbout.stats,
+    items: mergedWhyChooseUs.items.map((item, idx) => ({
       ...item,
       number: String(idx + 1).padStart(2, '0'),
     })),
@@ -379,13 +555,13 @@ export function SiteShell({ initialSite = null }) {
         )}
 
         {activePage === 'about' && (
-          <AboutPage aboutPage={siteConfig.aboutPage} aboutSummary={siteConfig.about} onNavigate={handleNavigate} />
+          <AboutPage aboutPage={siteConfig.aboutPage} aboutSummary={mergedAbout} onNavigate={handleNavigate} />
         )}
 
         {activePage === 'products' && (
           <>
             <ProductsPage
-              productCatalog={siteConfig.productCatalog}
+              productCatalog={mergedProductCatalog}
               selectedCategoryId={selectedProductCategory}
               onSelectCategory={setSelectedProductCategory}
               onNavigate={handleNavigate}
@@ -415,7 +591,7 @@ export function SiteShell({ initialSite = null }) {
             <SparePartsSection spares={mergedSpares} onEnquire={handleEnquire} />
             <BrandsPartsSection brandParts={mergedBrands} onEnquire={handleEnquire} onOpenVideo={setActiveVideo} />
             <OilsSection oils={mergedOils} onEnquire={handleEnquire} />
-            <AccessoriesSection accessories={siteConfig.accessoriesSection} />
+            <AccessoriesSection accessories={mergedAccessories} />
             <EnquiryCtaSection enquiryCta={siteConfig.enquiryCta} onNavigate={handleNavigate} />
           </>
         )}
@@ -442,15 +618,18 @@ export function SiteShell({ initialSite = null }) {
         )}
 
         {activePage === 'blogs' && (
-          <BlogsPage blogs={blogsData} onOpenArticle={setActiveArticle} onNavigate={handleNavigate} />
+          <BlogsPage blogs={mergedBlogs} onOpenArticle={setActiveArticle} onNavigate={handleNavigate} />
         )}
 
         {activePage === 'gallery' && (
           <GalleryPage
             galleryPage={siteConfig.galleryPage}
             productCategories={siteConfig.productRange.categories}
+            machines={mergedMachineCatalog.items}
             spares={mergedSpares}
-            accessories={siteConfig.accessoriesSection}
+            oils={mergedOils.items}
+            manufacturing={mergedManufacturing.items}
+            accessories={mergedAccessories}
             videos={machineSections.videoShowcase?.videos}
             onOpenVideo={setActiveVideo}
             onNavigate={handleNavigate}
@@ -483,7 +662,7 @@ export function SiteShell({ initialSite = null }) {
             <Hero heroConfig={mergedHero} activeIndex={activeSlideIndex} onSlideChange={setActiveSlideIndex} onNavigate={handleNavigate} />
             <StatsStrip stats={mergedStats} />
             <SystemMarquee marquee={machineSections.systemMarquee} />
-            <AboutSection about={siteConfig.about} onNavigate={handleNavigate} />
+            <AboutSection about={mergedAbout} onNavigate={handleNavigate} />
             <ProductRangeSection machineCatalog={mergedMachineCatalog} onNavigate={handleNavigate} onEnquire={handleEnquire} />
             <RequirementSelector selector={machineSections.requirementSelector} videos={machineSections.videoShowcase?.videos} onEnquire={handleEnquire} onOpenVideo={setActiveVideo} />
             <ProductSpotlight spotlight={machineSections.productSpotlight} onNavigate={handleNavigate} />
@@ -494,13 +673,13 @@ export function SiteShell({ initialSite = null }) {
             <BrandsPartsSection brandParts={mergedBrands} onEnquire={handleEnquire} onOpenVideo={setActiveVideo} />
             <OilsSection oils={mergedOils} onEnquire={handleEnquire} />
             <ManufacturingSection manufacturing={mergedManufacturing} onOpenVideo={setActiveVideo} />
-            <AccessoriesSection accessories={siteConfig.accessoriesSection} />
+            <AccessoriesSection accessories={mergedAccessories} />
             <VideoShowcaseSection videoShowcase={machineSections.videoShowcase} onOpenVideo={setActiveVideo} onNavigate={handleNavigate} />
-            <IndustryGrid industries={machineSections.industriesGrid} />
-            <WhyChooseUsSection whyChooseUs={siteConfig.whyChooseUs} />
-            <FaqAccordion faq={machineSections.faqAccordion} />
+            <IndustryGrid industries={mergedIndustries} />
+            <WhyChooseUsSection whyChooseUs={mergedWhyChooseUs} />
+            <FaqAccordion faq={mergedFaq} />
             <PurchaseValueSection purchaseValue={machineSections.purchaseValueSection} onNavigate={handleNavigate} />
-            <BlogsPreviewSection blogs={blogsData} onOpenArticle={setActiveArticle} onNavigate={handleNavigate} />
+            <BlogsPreviewSection blogs={mergedBlogs} onOpenArticle={setActiveArticle} onNavigate={handleNavigate} />
             <EnquiryCtaSection enquiryCta={siteConfig.enquiryCta} onNavigate={handleNavigate} />
           </>
         )}

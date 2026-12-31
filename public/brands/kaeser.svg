@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" role="img" aria-label="Kaeser">
+  <rect x="6" y="6" width="188" height="52" rx="4" fill="#FFD200"/>
+  <rect x="20" y="14" width="160" height="36" rx="2" fill="#1A1A1A"/>
+  <text x="100" y="36" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="23" fill="#FFFFFF" letter-spacing="2">KAESER</text>
+  <text x="100" y="46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8" fill="#FFD200" letter-spacing="1.5">KOMPRESSOREN</text>
+</svg>

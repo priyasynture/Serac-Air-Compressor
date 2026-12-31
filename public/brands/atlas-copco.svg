@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" role="img" aria-label="Atlas Copco">
+  <rect x="8" y="8" width="204" height="10" fill="#0099CC"/>
+  <rect x="8" y="46" width="204" height="10" fill="#0099CC"/>
+  <text x="110" y="39" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="28" fill="#0077AA" letter-spacing="0.3">Atlas Copco</text>
+</svg>
